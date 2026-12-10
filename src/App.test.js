@@ -1,8 +1,14 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen, fireEvent } from '@testing-library/react';
+import App from './App.jsx';
 
-test('renders learn react link', () => {
+test('renders splash screen initially', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText(/todo es posible para el que cree/i)).toBeInTheDocument();
+  expect(screen.getByText(/excelencia y pasión hacia el futuro/i)).toBeInTheDocument();
+});
+
+test('enters app after clicking splash button', () => {
+  render(<App />);
+  fireEvent.click(screen.getByText(/excelencia y pasión hacia el futuro/i));
+  expect(screen.getByText(/bienvenidos a oven's pizza/i)).toBeInTheDocument();
 });

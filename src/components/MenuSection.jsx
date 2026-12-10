@@ -11,19 +11,9 @@ const CATEGORIES = [
   { key: 'bebidas', label: 'Bebidas', icon: '🥤' },
 ];
 
-const CATEGORY_LABELS = {
-  pequenas: 'Pizzas Pequeñas',
-  medianas: 'Pizzas Medianas',
-  especiales: 'Especiales',
-  calzones: 'Calzones',
-  adicionales: 'Adicionales',
-  bebidas: 'Bebidas',
-};
-
 export default function MenuSection({ onBack, onAddToOrder, onViewPizza, defaultCategory }) {
   const [quantities, setQuantities] = useState({});
   const [activeCategory, setActiveCategory] = useState(defaultCategory || null);
-  const activeCategoryObj = CATEGORIES.find((c) => c.key === activeCategory);
 
   const formatUsd = (value) => `US$ ${value.toFixed(2).replace('.', ',')}`;
 
@@ -109,23 +99,15 @@ export default function MenuSection({ onBack, onAddToOrder, onViewPizza, default
             <div className="menu-breadcrumb">
               <button
                 type="button"
-                className="menu-back-category"
+                className="menu-back-category menu-back-category-professional"
                 onClick={() => setActiveCategory(null)}
               >
-                ← Todas las categorías
+                <span className="menu-back-icon" aria-hidden="true">←</span>
+                <span className="menu-back-label">Todas las categorías</span>
               </button>
             </div>
 
             <div className="menu-folder">
-              <div className="menu-folder-header">
-                <span className="menu-folder-icon" aria-hidden="true">
-                  {activeCategoryObj?.icon}
-                </span>
-                <span className="menu-folder-title">
-                  {CATEGORY_LABELS[activeCategory]}
-                </span>
-              </div>
-
               <div className="pizzas-grid">
                 {categoryPizzas.length === 0 ? (
                   <p className="menu-no-results">

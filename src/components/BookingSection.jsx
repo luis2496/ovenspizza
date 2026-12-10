@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import OvensLogo from './OvensLogo';
 
-const WHATSAPP_NUMBER = '584245721084';
-
 export default function BookingSection({ deliveryOnly = false, tableOnly = false, onSubmitDelivery, onSubmitTable, onMenuClick, onPromotionsClick, onLocalClick, deliveryData, tableEditData, confirmOnSubmit = false }) {
   const [deliveryForm, setDeliveryForm] = useState({
     name: deliveryData?.name || '',
@@ -57,20 +55,6 @@ export default function BookingSection({ deliveryOnly = false, tableOnly = false
       alert('Por favor completa todos los campos obligatorios.');
       return;
     }
-    const message = [
-      '🍽️ *SOLICITUD DE RESERVA DE MESA - OVEN\'S PIZZA*',
-      '',
-      `*Nombre:* ${tableForm.name}`,
-      `*Teléfono:* ${tableForm.phone}`,
-      `*Correo:* ${tableForm.email}`,
-      `*Fecha:* ${tableForm.date}`,
-      `*Hora:* ${tableForm.time}`,
-      `*Personas:* ${tableForm.guests}`,
-      tableForm.notes ? `*Notas / Ocasión:* ${tableForm.notes}` : null,
-    ]
-      .filter(Boolean)
-      .join('\n');
-
     if (onSubmitTable) {
       onSubmitTable(tableForm);
     }
